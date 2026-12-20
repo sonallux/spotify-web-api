@@ -33,31 +33,6 @@ tags:
   - name: Tracks
   - name: Users
 paths:
-  /albums/{id}:
-    get:
-      operationId: get-an-album
-      x-spotify-policy-list:
-        $ref: '#/components/x-spotify-policy/metadataPolicyList'
-      tags:
-        - Albums
-      summary: |
-        Get Album
-      description: |
-        Get Spotify catalog information for a single album.
-      parameters:
-        - $ref: '#/components/parameters/PathAlbumId'
-        - $ref: '#/components/parameters/QueryMarket'
-      responses:
-        '200':
-          $ref: '#/components/responses/OneAlbum'
-        '401':
-          $ref: '#/components/responses/Unauthorized'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '429':
-          $ref: '#/components/responses/TooManyRequests'
-      security:
-        - oauth_2_0: []
   /albums:
     get:
       deprecated: true
@@ -76,6 +51,31 @@ paths:
       responses:
         '200':
           $ref: '#/components/responses/ManyAlbums'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+      security:
+        - oauth_2_0: []
+  /albums/{id}:
+    get:
+      operationId: get-an-album
+      x-spotify-policy-list:
+        $ref: '#/components/x-spotify-policy/metadataPolicyList'
+      tags:
+        - Albums
+      summary: |
+        Get Album
+      description: |
+        Get Spotify catalog information for a single album.
+      parameters:
+        - $ref: '#/components/parameters/PathAlbumId'
+        - $ref: '#/components/parameters/QueryMarket'
+      responses:
+        '200':
+          $ref: '#/components/responses/OneAlbum'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -113,30 +113,6 @@ paths:
           $ref: '#/components/responses/TooManyRequests'
       security:
         - oauth_2_0: []
-  /artists/{id}:
-    get:
-      tags:
-        - Artists
-      operationId: get-an-artist
-      x-spotify-policy-list:
-        $ref: '#/components/x-spotify-policy/metadataPolicyList'
-      summary: |
-        Get Artist
-      description: |
-        Get Spotify catalog information for a single artist identified by their unique Spotify ID.
-      parameters:
-        - $ref: '#/components/parameters/PathArtistId'
-      responses:
-        '200':
-          $ref: '#/components/responses/OneArtist'
-        '401':
-          $ref: '#/components/responses/Unauthorized'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '429':
-          $ref: '#/components/responses/TooManyRequests'
-      security:
-        - oauth_2_0: []
   /artists:
     get:
       deprecated: true
@@ -162,6 +138,30 @@ paths:
       responses:
         '200':
           $ref: '#/components/responses/ManyArtists'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+      security:
+        - oauth_2_0: []
+  /artists/{id}:
+    get:
+      tags:
+        - Artists
+      operationId: get-an-artist
+      x-spotify-policy-list:
+        $ref: '#/components/x-spotify-policy/metadataPolicyList'
+      summary: |
+        Get Artist
+      description: |
+        Get Spotify catalog information for a single artist identified by their unique Spotify ID.
+      parameters:
+        - $ref: '#/components/parameters/PathArtistId'
+      responses:
+        '200':
+          $ref: '#/components/responses/OneArtist'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -262,6 +262,32 @@ paths:
           $ref: '#/components/responses/TooManyRequests'
       security:
         - oauth_2_0: []
+  /shows:
+    get:
+      deprecated: true
+      tags:
+        - Shows
+      operationId: get-multiple-shows
+      x-spotify-policy-list:
+        $ref: '#/components/x-spotify-policy/metadataPolicyList'
+      summary: |
+        Get Several Shows
+      description: |
+        Get Spotify catalog information for several shows based on their Spotify IDs.
+      parameters:
+        - $ref: '#/components/parameters/QueryMarket'
+        - $ref: '#/components/parameters/QueryShowIds'
+      responses:
+        '200':
+          $ref: '#/components/responses/ManySimplifiedShows'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+      security:
+        - oauth_2_0: []
   /shows/{id}:
     get:
       tags:
@@ -289,32 +315,6 @@ paths:
       security:
         - oauth_2_0:
             - user-read-playback-position
-  /shows:
-    get:
-      deprecated: true
-      tags:
-        - Shows
-      operationId: get-multiple-shows
-      x-spotify-policy-list:
-        $ref: '#/components/x-spotify-policy/metadataPolicyList'
-      summary: |
-        Get Several Shows
-      description: |
-        Get Spotify catalog information for several shows based on their Spotify IDs.
-      parameters:
-        - $ref: '#/components/parameters/QueryMarket'
-        - $ref: '#/components/parameters/QueryShowIds'
-      responses:
-        '200':
-          $ref: '#/components/responses/ManySimplifiedShows'
-        '401':
-          $ref: '#/components/responses/Unauthorized'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '429':
-          $ref: '#/components/responses/TooManyRequests'
-      security:
-        - oauth_2_0: []
   /shows/{id}/episodes:
     get:
       tags:
@@ -335,6 +335,41 @@ paths:
       responses:
         '200':
           $ref: '#/components/responses/PagingSimplifiedEpisodeObject'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+      security:
+        - oauth_2_0:
+            - user-read-playback-position
+  /episodes:
+    get:
+      deprecated: true
+      tags:
+        - Episodes
+      operationId: get-multiple-episodes
+      x-spotify-policy-list:
+        $ref: '#/components/x-spotify-policy/metadataPolicyList'
+      summary: |
+        Get Several Episodes
+      description: |
+        Get Spotify catalog information for several episodes based on their Spotify IDs.
+      parameters:
+        - name: ids
+          required: true
+          in: query
+          schema:
+            title: Ids
+            description: |
+              A comma-separated list of the [Spotify IDs](/documentation/web-api/concepts/spotify-uris-ids) for the episodes. Maximum: 50 IDs.
+            example: 77o6BIVlYM3msb4MMIL1jH,0Q86acNRm6V9GYx55SXKwf
+            type: string
+        - $ref: '#/components/parameters/QueryMarket'
+      responses:
+        '200':
+          $ref: '#/components/responses/ManyEpisodes'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -380,32 +415,24 @@ paths:
       security:
         - oauth_2_0:
             - user-read-playback-position
-  /episodes:
+  /audiobooks:
     get:
       deprecated: true
-      tags:
-        - Episodes
-      operationId: get-multiple-episodes
+      operationId: get-multiple-audiobooks
       x-spotify-policy-list:
         $ref: '#/components/x-spotify-policy/metadataPolicyList'
+      tags:
+        - Audiobooks
       summary: |
-        Get Several Episodes
+        Get Several Audiobooks
       description: |
-        Get Spotify catalog information for several episodes based on their Spotify IDs.
+        Get Spotify catalog information for several audiobooks identified by their Spotify IDs. Audiobooks are only available within the US, UK, Canada, Ireland, New Zealand and Australia markets.
       parameters:
-        - name: ids
-          required: true
-          in: query
-          schema:
-            title: Ids
-            description: |
-              A comma-separated list of the [Spotify IDs](/documentation/web-api/concepts/spotify-uris-ids) for the episodes. Maximum: 50 IDs.
-            example: 77o6BIVlYM3msb4MMIL1jH,0Q86acNRm6V9GYx55SXKwf
-            type: string
+        - $ref: '#/components/parameters/QueryAudiobookIds'
         - $ref: '#/components/parameters/QueryMarket'
       responses:
         '200':
-          $ref: '#/components/responses/ManyEpisodes'
+          $ref: '#/components/responses/ManyAudiobooks'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -413,8 +440,7 @@ paths:
         '429':
           $ref: '#/components/responses/TooManyRequests'
       security:
-        - oauth_2_0:
-            - user-read-playback-position
+        - oauth_2_0: []
   /audiobooks/{id}:
     get:
       operationId: get-an-audiobook
@@ -440,32 +466,6 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
-        '429':
-          $ref: '#/components/responses/TooManyRequests'
-      security:
-        - oauth_2_0: []
-  /audiobooks:
-    get:
-      deprecated: true
-      operationId: get-multiple-audiobooks
-      x-spotify-policy-list:
-        $ref: '#/components/x-spotify-policy/metadataPolicyList'
-      tags:
-        - Audiobooks
-      summary: |
-        Get Several Audiobooks
-      description: |
-        Get Spotify catalog information for several audiobooks identified by their Spotify IDs. Audiobooks are only available within the US, UK, Canada, Ireland, New Zealand and Australia markets.
-      parameters:
-        - $ref: '#/components/parameters/QueryAudiobookIds'
-        - $ref: '#/components/parameters/QueryMarket'
-      responses:
-        '200':
-          $ref: '#/components/responses/ManyAudiobooks'
-        '401':
-          $ref: '#/components/responses/Unauthorized'
-        '403':
-          $ref: '#/components/responses/Forbidden'
         '429':
           $ref: '#/components/responses/TooManyRequests'
       security:
@@ -602,6 +602,32 @@ paths:
       security:
         - oauth_2_0:
             - user-library-read
+  /chapters:
+    get:
+      deprecated: true
+      operationId: get-several-chapters
+      x-spotify-policy-list:
+        $ref: '#/components/x-spotify-policy/metadataPolicyList'
+      tags:
+        - Chapters
+      summary: |
+        Get Several Chapters
+      description: |
+        Get Spotify catalog information for several audiobook chapters identified by their Spotify IDs. Chapters are only available within the US, UK, Canada, Ireland, New Zealand and Australia markets.
+      parameters:
+        - $ref: '#/components/parameters/QueryChapterIds'
+        - $ref: '#/components/parameters/QueryMarket'
+      responses:
+        '200':
+          $ref: '#/components/responses/ManyChapters'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+      security:
+        - oauth_2_0: []
   /chapters/{id}:
     get:
       operationId: get-a-chapter
@@ -627,24 +653,32 @@ paths:
           $ref: '#/components/responses/TooManyRequests'
       security:
         - oauth_2_0: []
-  /chapters:
+  /tracks:
     get:
       deprecated: true
-      operationId: get-several-chapters
-      x-spotify-policy-list:
-        $ref: '#/components/x-spotify-policy/metadataPolicyList'
       tags:
-        - Chapters
+        - Tracks
+      operationId: get-several-tracks
+      x-spotify-policy-list:
+        $ref: '#/components/x-spotify-policy/metadataWithMachineLearningPolicyList'
       summary: |
-        Get Several Chapters
+        Get Several Tracks
       description: |
-        Get Spotify catalog information for several audiobook chapters identified by their Spotify IDs. Chapters are only available within the US, UK, Canada, Ireland, New Zealand and Australia markets.
+        Get Spotify catalog information for multiple tracks based on their Spotify IDs.
       parameters:
-        - $ref: '#/components/parameters/QueryChapterIds'
         - $ref: '#/components/parameters/QueryMarket'
+        - name: ids
+          required: true
+          in: query
+          schema:
+            title: Spotify Track IDs
+            description: |
+              A comma-separated list of the [Spotify IDs](/documentation/web-api/concepts/spotify-uris-ids). For example: `ids=4iV5W9uYEdYUVa79Axb7Rh,1301WleyT98MSxVHPZCA6M`. Maximum: 50 IDs.
+            example: 7ouMYWpwJ422jRcDASZB7P,4VqPOruhp5EdPBeR92t6lQ,2takcwOaAZWiXQijPHIx7B
+            type: string
       responses:
         '200':
-          $ref: '#/components/responses/ManyChapters'
+          $ref: '#/components/responses/ManyTracks'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -680,40 +714,6 @@ paths:
       responses:
         '200':
           $ref: '#/components/responses/OneTrack'
-        '401':
-          $ref: '#/components/responses/Unauthorized'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '429':
-          $ref: '#/components/responses/TooManyRequests'
-      security:
-        - oauth_2_0: []
-  /tracks:
-    get:
-      deprecated: true
-      tags:
-        - Tracks
-      operationId: get-several-tracks
-      x-spotify-policy-list:
-        $ref: '#/components/x-spotify-policy/metadataWithMachineLearningPolicyList'
-      summary: |
-        Get Several Tracks
-      description: |
-        Get Spotify catalog information for multiple tracks based on their Spotify IDs.
-      parameters:
-        - $ref: '#/components/parameters/QueryMarket'
-        - name: ids
-          required: true
-          in: query
-          schema:
-            title: Spotify Track IDs
-            description: |
-              A comma-separated list of the [Spotify IDs](/documentation/web-api/concepts/spotify-uris-ids). For example: `ids=4iV5W9uYEdYUVa79Axb7Rh,1301WleyT98MSxVHPZCA6M`. Maximum: 50 IDs.
-            example: 7ouMYWpwJ422jRcDASZB7P,4VqPOruhp5EdPBeR92t6lQ,2takcwOaAZWiXQijPHIx7B
-            type: string
-      responses:
-        '200':
-          $ref: '#/components/responses/ManyTracks'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
