@@ -41,9 +41,9 @@ public class OpenApiPatches {
             var patch = loadPatch(path);
             openApiJsonNode = patch.apply(openApiJsonNode);
         } catch (IOException e) {
-            log.error("Failed to load patch from path " + path, e);
+            log.error("Failed to load patch from path {}", path, e);
         } catch (PatchException e) {
-            log.warn("Failed to apply patch: " + path.getFileName(), e);
+            log.warn("Failed to apply patch: {}", path.getFileName(), e);
         }
     }
 

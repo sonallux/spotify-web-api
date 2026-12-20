@@ -1,10 +1,13 @@
 package de.sonallux.spotify.openapi;
 
+import lombok.extern.slf4j.Slf4j;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.regex.Pattern;
 
+@Slf4j
 public class VersionProvider {
     private static final Pattern VERSION_PATTERN = Pattern.compile("<version>([0-9a-z.-]+)</version>");
 
@@ -27,7 +30,7 @@ public class VersionProvider {
             }
         }
         catch (IOException e) {
-            e.printStackTrace();
+            log.error("Failed to read version from pom.xml", e);
         }
 
         try {
@@ -35,8 +38,8 @@ public class VersionProvider {
             if (!"unknown".equals(versions[1])) {
                 return versions[1];
             }
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (IOException e) {
+            log.error("Failed to read version from manifest", e);
         }
 
         return "unknown";

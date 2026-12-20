@@ -2,7 +2,7 @@ package de.sonallux.spotify.openapi;
 
 import java.nio.file.Path;
 
-public class OpenApiTest {
+public class CLITest {
     private static final Path OFFICIAL_OPENAPI_FILE = Path.of("official-spotify-open-api.yml");
     private static final Path FIXED_OPENAPI_FILE = Path.of("fixed-spotify-open-api.yml");
 

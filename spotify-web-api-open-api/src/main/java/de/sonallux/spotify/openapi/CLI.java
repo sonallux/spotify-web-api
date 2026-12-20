@@ -130,7 +130,7 @@ public class CLI implements Runnable {
         private static final String IMPLEMENTATION_TITLE = "spotify-web-api-open-api";
 
         @Override
-        public String[] getVersion() throws Exception {
+        public String[] getVersion() throws IOException {
             var resources = CLI.class.getClassLoader().getResources("META-INF/MANIFEST.MF");
             while (resources.hasMoreElements()) {
                 var url = resources.nextElement();
