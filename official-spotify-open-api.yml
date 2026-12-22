@@ -4255,7 +4255,7 @@ components:
                 $ref: '#/components/schemas/ErrorObject'
 
     ManyAlbums:
-      description: A set of albums
+      description: One item per requested ID, in request order. Duplicate IDs have separate slots. An unavailable item is `null` in its original slot.
       content:
         application/json:
           schema:
@@ -4266,10 +4266,12 @@ components:
               albums:
                 type: array
                 items:
-                  $ref: '#/components/schemas/AlbumObject'
+                  oneOf:
+                    - $ref: '#/components/schemas/AlbumObject'
+                    - $ref: '#/components/schemas/UnavailableBatchItem'
 
     ManyAudiobooks:
-      description: A set of audiobooks. If one of the requested audiobooks is unavailable then you'll find a `null` item in the `audiobooks` array where the audiobook object would otherwise be.
+      description: One item per requested ID, in request order. Duplicate IDs have separate slots. An unavailable item is `null` in its original slot.
       content:
         application/json:
           schema:
@@ -4280,10 +4282,12 @@ components:
               audiobooks:
                 type: array
                 items:
-                  $ref: '#/components/schemas/AudiobookObject'
+                  oneOf:
+                    - $ref: '#/components/schemas/AudiobookObject'
+                    - $ref: '#/components/schemas/UnavailableBatchItem'
 
     ManyChapters:
-      description: A set of chapters
+      description: One item per requested ID, in request order. Duplicate IDs have separate slots. An unavailable item is `null` in its original slot.
       content:
         application/json:
           schema:
@@ -4294,7 +4298,9 @@ components:
               chapters:
                 type: array
                 items:
-                  $ref: '#/components/schemas/ChapterObject'
+                  oneOf:
+                    - $ref: '#/components/schemas/ChapterObject'
+                    - $ref: '#/components/schemas/UnavailableBatchItem'
 
     ManyDevices:
       description: A set of devices
@@ -4376,7 +4382,7 @@ components:
             $ref: '#/components/schemas/CursorPagingPlayHistoryObject'
 
     ManyArtists:
-      description: A set of artists
+      description: One item per requested ID, in request order. Duplicate IDs have separate slots. An unavailable item is `null` in its original slot.
       content:
         application/json:
           schema:
@@ -4387,7 +4393,9 @@ components:
               artists:
                 type: array
                 items:
-                  $ref: '#/components/schemas/ArtistObject'
+                  oneOf:
+                    - $ref: '#/components/schemas/ArtistObject'
+                    - $ref: '#/components/schemas/UnavailableBatchItem'
 
     ManyAudioFeatures:
       description: A set of audio features
@@ -4404,7 +4412,7 @@ components:
                   $ref: '#/components/schemas/AudioFeaturesObject'
 
     ManyEpisodes:
-      description: A set of episodes
+      description: One item per requested ID, in request order. Duplicate IDs have separate slots. An unavailable item is `null` in its original slot.
       content:
         application/json:
           schema:
@@ -4415,7 +4423,9 @@ components:
               episodes:
                 type: array
                 items:
-                  $ref: '#/components/schemas/EpisodeObject'
+                  oneOf:
+                    - $ref: '#/components/schemas/EpisodeObject'
+                    - $ref: '#/components/schemas/UnavailableBatchItem'
 
     ManyGenres:
       description: A set of genres
@@ -4533,7 +4543,7 @@ components:
             $ref: '#/components/schemas/ArtistObject'
 
     ManyTracks:
-      description: A set of tracks
+      description: One item per requested ID, in request order. Duplicate IDs have separate slots. An unavailable item is `null` in its original slot.
       content:
         application/json:
           schema:
@@ -4544,10 +4554,12 @@ components:
               tracks:
                 type: array
                 items:
-                  $ref: '#/components/schemas/TrackObject'
+                  oneOf:
+                    - $ref: '#/components/schemas/TrackObject'
+                    - $ref: '#/components/schemas/UnavailableBatchItem'
 
     ManySimplifiedShows:
-      description: A set of shows
+      description: One item per requested ID, in request order. Duplicate IDs have separate slots. An unavailable item is `null` in its original slot.
       content:
         application/json:
           schema:
@@ -4558,7 +4570,9 @@ components:
               shows:
                 type: array
                 items:
-                  $ref: '#/components/schemas/SimplifiedShowObject'
+                  oneOf:
+                    - $ref: '#/components/schemas/SimplifiedShowObject'
+                    - $ref: '#/components/schemas/UnavailableBatchItem'
 
     PagingSimplifiedTrackObject:
       description: Pages of tracks
@@ -4735,6 +4749,11 @@ components:
   # Reusable schemas (data models)
   #-------------------------------
   schemas:
+    UnavailableBatchItem:
+      title: 'null'
+      type: object
+      nullable: true
+      enum: [ null ]
     LinkedTrackObject:
       type: object
       x-spotify-docs-type: LinkedTrackObject

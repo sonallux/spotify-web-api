@@ -1,0 +1,35 @@
+### get artists related artists - returns 404
+GET https://api.spotify.com/v1/artists/0TnOYISbd1XYRBk9myaseg/related-artists
+Authorization: Bearer {{$auth.token("spotify")}}
+
+### get artists top tracks
+GET https://api.spotify.com/v1/artists/0TnOYISbd1XYRBk9myaseg/top-tracks?market=DE
+Authorization: Bearer {{$auth.token("spotify")}}
+
+### markets
+GET https://api.spotify.com/v1/markets
+Authorization: Bearer {{$auth.token("spotify")}}
+
+### browse categories
+GET https://api.spotify.com/v1/browse/categories
+Authorization: Bearer {{$auth.token("spotify")}}
+
+### browse category "New Releases"
+GET https://api.spotify.com/v1/browse/categories/0JQ5DAqbMKFz6FAsUtgAab
+Authorization: Bearer {{$auth.token("spotify")}}
+
+### browse category playlists "New Releases" - returns 404
+GET https://api.spotify.com/v1/browse/categories/0JQ5DAqbMKFz6FAsUtgAab/playlists
+Authorization: Bearer {{$auth.token("spotify")}}
+
+### browse new releases
+GET https://api.spotify.com/v1/browse/new-releases
+Authorization: Bearer {{$auth.token("spotify")}}
+
+### browse featured playlists - returns 404
+GET https://api.spotify.com/v1/browse/featured-playlists
+Authorization: Bearer {{$auth.token("spotify")}}
+
+### my profile
+GET https://api.spotify.com/v1/me
+Authorization: Bearer {{$auth.token("spotify")}}
