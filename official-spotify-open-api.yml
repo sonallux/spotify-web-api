@@ -1,13 +1,11 @@
 openapi: '3.0.3'
 info:
   description: |
-    You can use Spotify's Web API to discover music and podcasts, manage your Spotify library, control audio playback, and much more. Browse our available Web API endpoints using the sidebar at left, or via the navigation bar on top of this page on smaller screens.
+    This OpenAPI specification describes the Personal tier of the Spotify Web API. Use it for apps on the Personal tier and as the default when the tier is unknown. A Client ID alone does not identify the tier. To check it, select the app in the [Developer Dashboard](https://developer.spotify.com/dashboard).
 
-    In order to make successful Web API requests your app will need a valid access token. One can be obtained through <a href="https://developer.spotify.com/documentation/general/guides/authorization-guide/">OAuth 2.0</a>.
+    Web API requests need a valid access token obtained through [OAuth 2.0](https://developer.spotify.com/personal/documentation/web-api/concepts/authorization). The base URI is `https://api.spotify.com/v1`.
 
-    The base URI for all Web API requests is `https://api.spotify.com/v1`.
-
-    Need help? See our <a href="https://developer.spotify.com/documentation/web-api/guides/">Web API guides</a> for more information, or visit the <a href="https://community.spotify.com/t5/Spotify-for-Developers/bd-p/Spotify_Developer">Spotify for Developers community forum</a> to ask questions and connect with other developers.
+    See [Access tiers](https://developer.spotify.com/documentation/web-api/concepts/access-tiers) to compare Personal and Business. For more information, see the [Personal Web API docs](https://developer.spotify.com/personal/documentation/web-api) or visit the [Spotify for Developers community forum](https://community.spotify.com/t5/Spotify-for-Developers/bd-p/Spotify_Developer).
   version: '1.0.0'
   title: 'Spotify Web API'
   termsOfService: 'https://developer.spotify.com/terms/'
@@ -35,7 +33,6 @@ tags:
 paths:
   /albums:
     get:
-      deprecated: true
       operationId: get-multiple-albums
       x-spotify-policy-list:
         $ref: '#/components/x-spotify-policy/metadataPolicyList'
@@ -51,6 +48,8 @@ paths:
       responses:
         '200':
           $ref: '#/components/responses/ManyAlbums'
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -115,7 +114,6 @@ paths:
         - oauth_2_0: []
   /artists:
     get:
-      deprecated: true
       tags:
         - Artists
       operationId: get-multiple-artists
@@ -138,6 +136,8 @@ paths:
       responses:
         '200':
           $ref: '#/components/responses/ManyArtists'
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -264,7 +264,6 @@ paths:
         - oauth_2_0: []
   /shows:
     get:
-      deprecated: true
       tags:
         - Shows
       operationId: get-multiple-shows
@@ -280,6 +279,8 @@ paths:
       responses:
         '200':
           $ref: '#/components/responses/ManySimplifiedShows'
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -313,8 +314,7 @@ paths:
         '429':
           $ref: '#/components/responses/TooManyRequests'
       security:
-        - oauth_2_0:
-            - user-read-playback-position
+        - oauth_2_0: []
   /shows/{id}/episodes:
     get:
       tags:
@@ -326,7 +326,7 @@ paths:
       summary: |
         Get Show Episodes
       description: |
-        Get Spotify catalog information about an show’s episodes. Optional parameters can be used to limit the number of episodes returned.
+        Get episodes for a podcast or chapters for an audiobook.
       parameters:
         - $ref: '#/components/parameters/PathShowId'
         - $ref: '#/components/parameters/QueryMarket'
@@ -342,11 +342,9 @@ paths:
         '429':
           $ref: '#/components/responses/TooManyRequests'
       security:
-        - oauth_2_0:
-            - user-read-playback-position
+        - oauth_2_0: []
   /episodes:
     get:
-      deprecated: true
       tags:
         - Episodes
       operationId: get-multiple-episodes
@@ -370,6 +368,8 @@ paths:
       responses:
         '200':
           $ref: '#/components/responses/ManyEpisodes'
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -377,8 +377,7 @@ paths:
         '429':
           $ref: '#/components/responses/TooManyRequests'
       security:
-        - oauth_2_0:
-            - user-read-playback-position
+        - oauth_2_0: []
   /episodes/{id}:
     get:
       tags:
@@ -413,11 +412,9 @@ paths:
         '429':
           $ref: '#/components/responses/TooManyRequests'
       security:
-        - oauth_2_0:
-            - user-read-playback-position
+        - oauth_2_0: []
   /audiobooks:
     get:
-      deprecated: true
       operationId: get-multiple-audiobooks
       x-spotify-policy-list:
         $ref: '#/components/x-spotify-policy/metadataPolicyList'
@@ -433,6 +430,8 @@ paths:
       responses:
         '200':
           $ref: '#/components/responses/ManyAudiobooks'
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -604,7 +603,6 @@ paths:
             - user-library-read
   /chapters:
     get:
-      deprecated: true
       operationId: get-several-chapters
       x-spotify-policy-list:
         $ref: '#/components/x-spotify-policy/metadataPolicyList'
@@ -620,6 +618,8 @@ paths:
       responses:
         '200':
           $ref: '#/components/responses/ManyChapters'
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -655,7 +655,6 @@ paths:
         - oauth_2_0: []
   /tracks:
     get:
-      deprecated: true
       tags:
         - Tracks
       operationId: get-several-tracks
@@ -673,12 +672,14 @@ paths:
           schema:
             title: Spotify Track IDs
             description: |
-              A comma-separated list of the [Spotify IDs](/documentation/web-api/concepts/spotify-uris-ids). For example: `ids=4iV5W9uYEdYUVa79Axb7Rh,1301WleyT98MSxVHPZCA6M`. Maximum: 50 IDs.
+              A comma-separated list of the [Spotify IDs](/documentation/web-api/concepts/spotify-uris-ids). For example: `ids=4iV5W9uYEdYUVa79Axb7Rh,1301WleyT98MSxVHPZCA6M`. Maximum: 100 IDs.
             example: 7ouMYWpwJ422jRcDASZB7P,4VqPOruhp5EdPBeR92t6lQ,2takcwOaAZWiXQijPHIx7B
             type: string
       responses:
         '200':
           $ref: '#/components/responses/ManyTracks'
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -740,6 +741,7 @@ paths:
           in: query
           schema:
             title: Query
+            maxLength: 250
             description: |
               Your search query.
 
@@ -785,7 +787,7 @@ paths:
             default: 5
             example: 10
             type: integer
-            minimum: 0
+            minimum: 1
             maximum: 10
         - name: offset
           required: false
@@ -794,7 +796,7 @@ paths:
             title: Offset
             description: |
               The index of the first result to return. Use
-              with limit to get the next page of search results.
+              with limit to get the next page of search results. The sum of offset and limit cannot exceed 1000.
             default: 0
             minimum: 0
             maximum: 1000
@@ -814,6 +816,8 @@ paths:
       responses:
         '200':
           $ref: '#/components/responses/SearchItems'
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -842,9 +846,7 @@ paths:
         '429':
           $ref: '#/components/responses/TooManyRequests'
       security:
-        - oauth_2_0:
-            - user-read-private
-            - user-read-email
+        - oauth_2_0: []
   /playlists/{playlist_id}:
     get:
       tags:
@@ -1501,7 +1503,7 @@ paths:
       summary: |
         Save Items to Library
       description: |
-        Add one or more items to the current user's library. Accepts Spotify URIs for tracks, albums, episodes, shows, audiobooks, users, and playlists.
+        Add one or more items to the current user's library. Tracks, albums, episodes, shows, and audiobooks require `user-library-modify`; artists and users require `user-follow-modify`; playlists require `playlist-modify-public`. A mixed request requires every scope that applies to its URIs.
       parameters:
         - name: uris
           required: true
@@ -1517,6 +1519,7 @@ paths:
               - `spotify:episode:{id}`
               - `spotify:show:{id}`
               - `spotify:audiobook:{id}`
+              - `spotify:artist:{id}`
               - `spotify:user:{id}`
               - `spotify:playlist:{id}`
             example: spotify:track:7a3LWj5xSFhFRYmztS8wgK,spotify:album:4aawyAB9vmqN3uQ7FjRGTy
@@ -1540,7 +1543,9 @@ paths:
       security:
         - oauth_2_0:
             - user-library-modify
+        - oauth_2_0:
             - user-follow-modify
+        - oauth_2_0:
             - playlist-modify-public
     delete:
       tags:
@@ -1549,7 +1554,7 @@ paths:
       summary: |
         Remove Items from Library
       description: |
-        Remove one or more items from the current user's library. Accepts Spotify URIs for tracks, albums, episodes, shows, audiobooks, users, and playlists.
+        Remove one or more items from the current user's library. Tracks, albums, episodes, shows, and audiobooks require `user-library-modify`; artists and users require `user-follow-modify`; playlists require `playlist-modify-public`. A mixed request requires every scope that applies to its URIs.
       parameters:
         - name: uris
           required: true
@@ -1565,6 +1570,7 @@ paths:
               - `spotify:episode:{id}`
               - `spotify:show:{id}`
               - `spotify:audiobook:{id}`
+              - `spotify:artist:{id}`
               - `spotify:user:{id}`
               - `spotify:playlist:{id}`
             example: spotify:track:7a3LWj5xSFhFRYmztS8wgK,spotify:album:4aawyAB9vmqN3uQ7FjRGTy
@@ -1588,7 +1594,9 @@ paths:
       security:
         - oauth_2_0:
             - user-library-modify
+        - oauth_2_0:
             - user-follow-modify
+        - oauth_2_0:
             - playlist-modify-public
   /me/library/contains:
     get:
@@ -2593,7 +2601,6 @@ paths:
               example: /9j/2wCEABoZGSccJz4lJT5CLy8vQkc9Ozs9R0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0cBHCcnMyYzPSYmPUc9Mj1HR0dEREdHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR//dAAQAAf/uAA5BZG9iZQBkwAAAAAH/wAARCAABAAEDACIAAREBAhEB/8QASwABAQAAAAAAAAAAAAAAAAAAAAYBAQAAAAAAAAAAAAAAAAAAAAAQAQAAAAAAAAAAAAAAAAAAAAARAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwAAARECEQA/AJgAH//Z
               format: byte
               type: string
-              required: true
               description: Base64 encoded JPEG image data, maximum payload size is 256 KB.
       responses:
         '202':
@@ -3592,6 +3599,8 @@ paths:
       responses:
         '200':
           $ref: '#/components/responses/OneCurrentlyPlayingTrack'
+        '204':
+          description: Playback not available or active
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -3601,6 +3610,8 @@ paths:
       security:
         - oauth_2_0:
             - user-read-currently-playing
+        - oauth_2_0:
+            - user-read-playback-state
 
   /me/player/play:
     put:
@@ -3956,6 +3967,16 @@ paths:
         Get tracks from the current user's recently played tracks.
         _**Note**: Currently doesn't support podcast episodes._
       parameters:
+        - name: market
+          required: false
+          in: query
+          schema:
+            type: string
+            example: SE
+            description: |
+              Omit `market` to request `available_markets`. Include it to omit those
+              lists. Playability metadata can be returned in either case.
+              The value does not filter the tracks in your listening history.
         - name: limit
           required: false
           in: query
@@ -4023,7 +4044,6 @@ paths:
           $ref: '#/components/responses/TooManyRequests'
       security:
         - oauth_2_0:
-            - user-read-currently-playing
             - user-read-playback-state
     post:
       tags:
@@ -4698,7 +4718,7 @@ components:
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/CurrentlyPlayingContextObject'
+            $ref: '#/components/schemas/CurrentlyPlayingItemObject'
 
     PlaylistSnapshotId:
       description: A snapshot ID for the playlist
@@ -4762,9 +4782,16 @@ components:
       properties:
         reason:
           type: string
-          enum: ['market', 'product', 'explicit']
+          enum:
+            [
+              'market',
+              'product',
+              'explicit',
+              'age_verification_required',
+              'payment_required',
+            ]
           description: |
-            The reason for the restriction. Albums may be restricted if the content is not available in a given market, to the user's subscription type, or when the user's account is set to not play explicit content.
+            Albums may be restricted by market, subscription type, or explicit-content settings. `age_verification_required` means age verification is needed; `payment_required` means payment is needed to play the album.
             Additional reasons may be added in the future.
 
     EpisodeRestrictionObject:
@@ -4967,27 +4994,42 @@ components:
     CurrentlyPlayingContextObject:
       type: object
       x-spotify-docs-type: CurrentlyPlayingContextObject
+      allOf:
+        - $ref: '#/components/schemas/CurrentlyPlayingItemObject'
+        - type: object
+          properties:
+            device:
+              allOf:
+                - $ref: '#/components/schemas/DeviceObject'
+              description: |
+                The device that is currently active.
+            repeat_state:
+              type: string
+              description: off, track, context
+            shuffle_state:
+              type: boolean
+              description: If shuffle is on or off.
+            smart_shuffle:
+              type: boolean
+              description: Whether Smart Shuffle is on.
+
+    CurrentlyPlayingItemObject:
+      type: object
+      x-spotify-docs-type: CurrentlyPlayingItemObject
       properties:
-        device:
-          allOf:
-            - $ref: '#/components/schemas/DeviceObject'
-          description: |
-            The device that is currently active.
-        repeat_state:
-          type: string
-          description: off, track, context
-        shuffle_state:
-          type: boolean
-          description: If shuffle is on or off.
         context:
-          allOf:
+          oneOf:
             - $ref: '#/components/schemas/ContextObject'
+            - type: object
+              nullable: true
+              enum: [null]
           description: A Context Object. Can be `null`.
         timestamp:
           type: integer
           description: Unix Millisecond Timestamp when playback state was last changed (play, pause, skip, scrub, new song, etc.).
         progress_ms:
           type: integer
+          nullable: true
           description: Progress into the currently playing track or episode. Can be `null`.
         is_playing:
           type: boolean
@@ -4996,8 +5038,9 @@ components:
           oneOf:
             - $ref: '#/components/schemas/TrackObject'
             - $ref: '#/components/schemas/EpisodeObject'
-          discriminator:
-            propertyName: type
+            - type: object
+              nullable: true
+              enum: [null]
           x-spotify-docs-type: TrackObject | EpisodeObject
           description: The currently playing track or episode. Can be `null`.
         currently_playing_type:
@@ -5005,8 +5048,10 @@ components:
           description: |
             The object type of the currently playing item. Can be one of `track`, `episode`, `ad` or `unknown`.
         actions:
-          allOf:
-            - $ref: '#/components/schemas/DisallowsObject'
+          type: object
+          properties:
+            disallows:
+              $ref: '#/components/schemas/DisallowsObject'
           description: |
             Allows to update the user interface based on which playback actions are available within the current context.
 
@@ -5069,8 +5114,7 @@ components:
       properties:
         account_id:
           type: string
-          description: |
-            A public, immutable, pseudoanonymous identifier for the user's account. Use this field for account linking rather than the `id` field, as it is stable and will not change over the lifetime of the account.
+          description: A public, immutable identifier for the user's account. Use this field rather than `id` for account linking.
           example: 'aB3dE5fG7h'
         country:
           deprecated: true
@@ -5108,7 +5152,7 @@ components:
         id:
           type: string
           description: |
-            The [Spotify user ID](/documentation/web-api/concepts/spotify-uris-ids) for the user. Do not use this field for account linking — use `account_id` instead, which is immutable.
+            The [Spotify user ID](/documentation/web-api/concepts/spotify-uris-ids) for the user.
         images:
           type: array
           items:
@@ -6628,7 +6672,6 @@ components:
     ShowBase:
       type: object
       required:
-        - available_markets
         - copyrights
         - description
         - explicit
@@ -6653,6 +6696,7 @@ components:
             type: string
           description: |
             A list of the countries in which the show can be played, identified by their [ISO 3166-1 alpha-2](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code.
+            This field may be omitted when the request includes a `market` filter.
         copyrights:
           type: array
           items:
@@ -6752,7 +6796,6 @@ components:
       type: object
       required:
         - authors
-        - available_markets
         - copyrights
         - description
         - explicit
@@ -6783,6 +6826,7 @@ components:
             type: string
           description: |
             A list of the countries in which the audiobook can be played, identified by their [ISO 3166-1 alpha-2](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code.
+            This field may be omitted when the request includes a `market` filter.
         copyrights:
           type: array
           items:
@@ -6890,7 +6934,6 @@ components:
       required:
         - album_type
         - total_tracks
-        - available_markets
         - external_urls
         - href
         - id
@@ -6919,6 +6962,7 @@ components:
           example: ['CA', 'BR', 'IT']
           description: |
             The markets in which the album is available: [ISO 3166-1 alpha-2 country codes](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2). _**NOTE**: an album is considered available in a market when at least 1 of its tracks is available in that market._
+            This field may be omitted when the request includes a `market` filter.
         external_urls:
           allOf:
             - $ref: '#/components/schemas/ExternalUrlObject'
@@ -7142,7 +7186,7 @@ components:
             The user's most recent position in the chapter. Set if the supplied access token is a user token and has the scope 'user-read-playback-position'.
         type:
           type: string
-          enum: ['episode']
+          enum: ['chapter']
           description: |
             The object type.
         uri:

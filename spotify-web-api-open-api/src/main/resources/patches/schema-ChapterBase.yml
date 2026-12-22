@@ -1,0 +1,8 @@
+description: fix example in uri property of ChapterBase
+operations:
+  - op: test
+    path: "$.components.schemas.ChapterBase.properties.uri.example"
+    value: spotify:episode:0zLhl3WsOCQHbe1BPTiHgr
+  - op: set
+    path: "$.components.schemas.ChapterBase.properties.uri.example"
+    value: spotify:chapter:0zLhl3WsOCQHbe1BPTiHgr
