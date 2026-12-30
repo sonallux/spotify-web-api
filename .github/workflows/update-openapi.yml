@@ -19,8 +19,9 @@ jobs:
           cache: 'maven'
       - name: Build tools
         run: ./mvnw -B -ntp package -Pcli --projects spotify-web-api-open-api --also-make
+        # OpenAPI for the business tier: https://developer.spotify.com/reference/web-api/open-api-schema-business.yaml
       - name: Download Spotify's OpenAPI
-        run: wget -O official-spotify-open-api.yml https://developer.spotify.com/_data/documentation/web-api/reference/open-api-schema.yml
+        run: wget -O official-spotify-open-api.yml https://developer.spotify.com/reference/web-api/open-api-schema-business.yaml
       - name: Patch Spotify's OpenAPI
         run: ./scripts/patch-open-api.sh
       - name: Create Pull Request
